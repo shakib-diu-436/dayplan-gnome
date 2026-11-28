@@ -1,0 +1,307 @@
+/* SPDX-License-Identifier: MIT */
+
+.date-todo-panel-box {
+    spacing: 6px;
+}
+
+.date-todo-panel-badge {
+    font-size: 0.9em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.date-todo-panel-badge-alert {
+    background-color: rgba(224, 27, 36, 0.85);
+    color: #ffffff;
+}
+
+.date-todo-popup {
+    width: 390px;
+    padding: 12px;
+    spacing: 10px;
+}
+
+.date-todo-header {
+    spacing: 6px;
+}
+
+.date-todo-header-title {
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.date-todo-tab-btn {
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.date-todo-tab-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.date-todo-tab-active {
+    background-color: #3584e4;
+    color: #ffffff;
+}
+
+.date-todo-tab-active:hover {
+    background-color: #4a90e2;
+}
+
+.date-todo-date-nav {
+    spacing: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.date-todo-nav-btn,
+.date-todo-chip-btn,
+.date-todo-date-title-btn {
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 0.9em;
+}
+
+.date-todo-date-title-btn {
+    font-weight: 700;
+}
+
+.date-todo-nav-btn:hover,
+.date-todo-chip-btn:hover,
+.date-todo-date-title-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.date-todo-nav-icon {
+    icon-size: 14px;
+}
+
+.date-todo-add-card {
+    spacing: 6px;
+    padding: 8px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.date-todo-add-options {
+    spacing: 6px;
+}
+
+.date-todo-entry {
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 0.92em;
+}
+
+.date-todo-date-entry {
+    min-width: 108px;
+}
+
+.date-todo-time-entry {
+    width: 68px;
+}
+
+.date-todo-prio-btn {
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 0.85em;
+    font-weight: 700;
+}
+
+.date-todo-prio-btn-high {
+    background-color: rgba(224, 27, 36, 0.25);
+    color: #ff7b7b;
+}
+
+.date-todo-prio-btn-medium {
+    background-color: rgba(245, 194, 17, 0.22);
+    color: #f8e45c;
+}
+
+.date-todo-prio-btn-low {
+    background-color: rgba(53, 132, 228, 0.22);
+    color: #99c1f1;
+}
+
+.date-todo-add-btn,
+.date-todo-cal-add-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    background-color: #3584e4;
+    color: #ffffff;
+}
+
+.date-todo-add-btn:hover,
+.date-todo-cal-add-btn:hover {
+    background-color: #4a90e2;
+}
+
+.date-todo-error {
+    color: #ff7b7b;
+    font-size: 0.85em;
+    padding-left: 2px;
+}
+
+.date-todo-scroll {
+    max-height: 300px;
+}
+
+.date-todo-list {
+    spacing: 5px;
+}
+
+.date-todo-row {
+    spacing: 8px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.date-todo-row:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.date-todo-row-compact {
+    padding: 5px 7px;
+    spacing: 6px;
+}
+
+.date-todo-row-done {
+    opacity: 0.6;
+}
+
+.date-todo-row-overdue {
+    border-left: 3px solid #e01b24;
+}
+
+.date-todo-prio-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+}
+
+.date-todo-prio-high {
+    background-color: #e01b24;
+}
+
+.date-todo-prio-medium {
+    background-color: #f5c211;
+}
+
+.date-todo-prio-low {
+    background-color: #3584e4;
+}
+
+.date-todo-icon-btn {
+    padding: 3px;
+    border-radius: 6px;
+}
+
+.date-todo-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.date-todo-check-icon,
+.date-todo-delete-icon,
+.date-todo-prefs-icon {
+    icon-size: 15px;
+}
+
+.date-todo-text-col {
+    spacing: 2px;
+}
+
+.date-todo-title {
+    font-size: 0.95em;
+}
+
+.date-todo-title-done {
+    text-decoration: line-through;
+}
+
+.date-todo-meta {
+    font-size: 0.8em;
+    opacity: 0.75;
+}
+
+.date-todo-meta-overdue {
+    color: #ff7b7b;
+    opacity: 1;
+    font-weight: 600;
+}
+
+.date-todo-empty,
+.date-todo-cal-empty {
+    padding: 12px 6px;
+    font-size: 0.88em;
+    opacity: 0.7;
+    text-align: center;
+}
+
+.date-todo-footer {
+    spacing: 8px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.date-todo-summary {
+    font-size: 0.82em;
+    opacity: 0.78;
+}
+
+.date-todo-clear-btn {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.82em;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.date-todo-clear-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* GNOME Calendar dropdown integration */
+.date-todo-calendar-section {
+    spacing: 8px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.date-todo-cal-header {
+    spacing: 6px;
+}
+
+.date-todo-cal-title {
+    font-weight: 700;
+    font-size: 0.95em;
+}
+
+.date-todo-cal-count {
+    font-size: 0.8em;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background-color: rgba(53, 132, 228, 0.3);
+    color: #99c1f1;
+}
+
+.date-todo-cal-add-row {
+    spacing: 6px;
+}
+
+.date-todo-cal-time-entry {
+    width: 60px;
+}
+
+.date-todo-cal-list {
+    spacing: 4px;
+}

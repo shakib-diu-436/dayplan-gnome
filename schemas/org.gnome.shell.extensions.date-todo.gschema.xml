@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.date-todo" path="/org/gnome/shell/extensions/date-todo/">
+    <key name="show-top-bar" type="b">
+      <default>true</default>
+      <summary>Show top bar indicator</summary>
+      <description>Display the Date Todo indicator button in the GNOME top panel.</description>
+    </key>
+
+    <key name="panel-position" type="s">
+      <default>'right'</default>
+      <summary>Top bar panel position</summary>
+      <description>Where to place the indicator in the top bar: left, center, or right.</description>
+    </key>
+
+    <key name="show-calendar-widget" type="s">
+      <default>'top'</default>
+      <summary>Calendar dropdown placement</summary>
+      <description>Show the Date Todo section inside the GNOME clock/calendar dropdown: top, bottom, or hidden.</description>
+    </key>
+
+    <key name="show-completed" type="b">
+      <default>true</default>
+      <summary>Show completed tasks</summary>
+      <description>Keep completed tasks visible with strikethrough styling in task lists.</description>
+    </key>
+
+    <key name="enable-notifications" type="b">
+      <default>true</default>
+      <summary>Enable reminder notifications</summary>
+      <description>Send desktop notifications when timed tasks or snoozed reminders are due.</description>
+    </key>
+
+    <key name="daily-summary-enabled" type="b">
+      <default>true</default>
+      <summary>Enable daily summary notification</summary>
+      <description>Send a daily summary notification listing today's pending and overdue tasks.</description>
+    </key>
+
+    <key name="daily-summary-time" type="s">
+      <default>'09:00'</default>
+      <summary>Daily summary time</summary>
+      <description>24-hour HH:MM time after which the daily summary notification is sent once per day.</description>
+    </key>
+
+    <key name="snooze-minutes" type="i">
+      <default>15</default>
+      <summary>Snooze duration in minutes</summary>
+      <description>Number of minutes to postpone a task when clicking Snooze on a reminder notification.</description>
+    </key>
+  </schema>
+</schemalist>

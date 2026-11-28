@@ -1,0 +1,17 @@
+{
+  "uuid": "date-todo@shakib.github.io",
+  "name": "Date Todo & Reminders",
+  "description": "Manage date-based to-do lists and task reminders from both the top bar and the GNOME calendar dropdown.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.date-todo",
+  "gettext-domain": "date-todo@shakib.github.io",
+  "url": "https://github.com/YOUR_USERNAME/gnome-date-todo",
+  "version": 1
+}
