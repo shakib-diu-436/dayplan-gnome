@@ -12,6 +12,6 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.date-todo",
   "gettext-domain": "date-todo@shakib.github.io",
-  "url": "https://github.com/YOUR_USERNAME/gnome-date-todo",
+  "url": "https://github.com/shakib-diu-436/dayplan-gnome",
   "version": 1
 }

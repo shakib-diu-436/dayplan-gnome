@@ -37,8 +37,8 @@ sudo dnf install gnome-extensions-app glib2
 ### One-Step Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gnome-date-todo.git
-cd gnome-date-todo
+git clone https://github.com/shakib-diu-436/dayplan-gnome.git
+cd dayplan-gnome
 chmod +x install.sh
 ./install.sh
 ```
@@ -85,7 +85,7 @@ make uninstall
 ## Project Structure
 
 ```text
-gnome-date-todo/
+dayplan-gnome/
 ├── extension.js                 # Extension entry point (enable/disable)
 ├── prefs.js                     # Adwaita preferences window
 ├── metadata.json                # GNOME Shell extension metadata
