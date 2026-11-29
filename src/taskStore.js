@@ -131,6 +131,7 @@ export class TaskStore {
         return {
             id: String(raw.id || this._generateId()),
             title: String(raw.title).trim(),
+            note: typeof raw.note === 'string' ? raw.note.trim() : '',
             date: raw.date,
             time: normTime ?? '',
             priority: VALID_PRIORITIES.has(raw.priority) ? raw.priority : 'medium',
@@ -246,10 +247,10 @@ export class TaskStore {
     /**
      * Add a new task. Throws an Error if title or date is invalid.
      *
-     * @param {{title: string, date?: string, time?: string, priority?: string}} input
+     * @param {{title: string, note?: string, date?: string, time?: string, priority?: string}} input
      * @returns {object}
      */
-    addTask({title, date = toDateKey(), time = '', priority = 'medium'}) {
+    addTask({title, note = '', date = toDateKey(), time = '', priority = 'medium'}) {
         const cleanTitle = String(title ?? '').trim();
         if (!cleanTitle)
             throw new Error('Task title cannot be empty.');
@@ -265,6 +266,7 @@ export class TaskStore {
         const task = this._sanitizeTask({
             id: this._generateId(),
             title: cleanTitle,
+            note: String(note ?? '').trim(),
             date: cleanDate,
             time: normTime,
             priority,
@@ -276,6 +278,63 @@ export class TaskStore {
         });
 
         this._data.tasks.push(task);
+        this.save();
+        this._emit();
+        return task;
+    }
+
+    /**
+     * Update an existing task's fields (title, note, date, time, priority).
+     *
+     * @param {string} id
+     * @param {{title?: string, note?: string, date?: string, time?: string, priority?: string}} updates
+     * @returns {object|null}
+     */
+    updateTask(id, updates) {
+        const task = this._data.tasks.find(t => t.id === id);
+        if (!task)
+            return null;
+
+        let scheduleChanged = false;
+
+        if (updates.title !== undefined) {
+            const cleanTitle = String(updates.title ?? '').trim();
+            if (!cleanTitle)
+                throw new Error('Task title cannot be empty.');
+            task.title = cleanTitle;
+        }
+
+        if (updates.note !== undefined)
+            task.note = String(updates.note ?? '').trim();
+
+        if (updates.date !== undefined) {
+            const cleanDate = String(updates.date || '').trim();
+            if (!isValidDateKey(cleanDate))
+                throw new Error(`Invalid date "${cleanDate}". Use YYYY-MM-DD.`);
+            if (cleanDate !== task.date) {
+                task.date = cleanDate;
+                scheduleChanged = true;
+            }
+        }
+
+        if (updates.time !== undefined) {
+            const normTime = normalizeTime(updates.time);
+            if (normTime === null)
+                throw new Error(`Invalid time "${updates.time}". Use HH:MM (24-hour).`);
+            if (normTime !== task.time) {
+                task.time = normTime;
+                scheduleChanged = true;
+            }
+        }
+
+        if (updates.priority !== undefined && VALID_PRIORITIES.has(updates.priority))
+            task.priority = updates.priority;
+
+        if (scheduleChanged) {
+            task.notifiedAt = null;
+            task.snoozedUntil = null;
+        }
+
         this.save();
         this._emit();
         return task;

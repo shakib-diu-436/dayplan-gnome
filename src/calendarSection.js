@@ -26,6 +26,7 @@ export class CalendarTaskIntegration {
         this._store = store;
         this._settings = settings;
         this._selectedDateKey = toDateKey();
+        this._editingTaskId = null;
         this._container = null;
         this._calendarSignalId = 0;
         this._menuOpenSignalId = 0;
@@ -116,6 +117,15 @@ export class CalendarTaskIntegration {
         addRow.add_child(addBtn);
         this._container.add_child(addRow);
 
+        this._noteEntry = new St.Entry({
+            hint_text: 'Optional note / topics…',
+            can_focus: true,
+            x_expand: true,
+            style_class: 'date-todo-entry date-todo-note-entry',
+        });
+        this._noteEntry.clutter_text.connect('activate', () => this._handleAdd());
+        this._container.add_child(this._noteEntry);
+
         this._errorLabel = new St.Label({
             text: '',
             visible: false,
@@ -141,6 +151,7 @@ export class CalendarTaskIntegration {
         // Listen to GNOME Calendar date clicks
         this._calendarSignalId = calendar.connect('selected-date-changed', (_cal, datetime) => {
             this._selectedDateKey = gDateTimeToKey(datetime);
+            this._editingTaskId = null;
             this._errorLabel.visible = false;
             this._refresh();
         });
@@ -148,6 +159,7 @@ export class CalendarTaskIntegration {
         this._menuOpenSignalId = dateMenu.menu.connect('open-state-changed', (_m, isOpen) => {
             if (isOpen) {
                 this._selectedDateKey = toDateKey();
+                this._editingTaskId = null;
                 this._errorLabel.visible = false;
                 this._refresh();
             }
@@ -163,17 +175,20 @@ export class CalendarTaskIntegration {
 
     _handleAdd() {
         const title = this._titleEntry.get_text().trim();
+        const note = this._noteEntry.get_text().trim();
         const time = this._timeEntry.get_text().trim();
 
         try {
             this._store.addTask({
                 title,
+                note,
                 date: this._selectedDateKey,
                 time,
                 priority: 'medium',
             });
             this._errorLabel.visible = false;
             this._titleEntry.set_text('');
+            this._noteEntry.set_text('');
             this._timeEntry.set_text('');
         } catch (err) {
             this._errorLabel.set_text(err.message);
@@ -209,8 +224,25 @@ export class CalendarTaskIntegration {
                 todayKey,
                 showDate: false,
                 compact: true,
+                editingTaskId: this._editingTaskId,
                 onToggle: id => this._store.toggleTask(id),
-                onDelete: id => this._store.deleteTask(id),
+                onDelete: id => {
+                    if (this._editingTaskId === id)
+                        this._editingTaskId = null;
+                    this._store.deleteTask(id);
+                },
+                onEdit: t => {
+                    this._editingTaskId = t.id;
+                    this._refresh();
+                },
+                onSaveEdit: (id, patch) => {
+                    this._editingTaskId = null;
+                    this._store.updateTask(id, patch);
+                },
+                onCancelEdit: () => {
+                    this._editingTaskId = null;
+                    this._refresh();
+                },
             });
             this._listBox.add_child(row);
         }

@@ -12,14 +12,11 @@ import {
     formatDateHeading,
     toDateKey,
 } from './dateUtils.js';
-import {createTaskRow} from './uiHelpers.js';
-
-const PRIORITIES = ['medium', 'high', 'low'];
-const PRIORITY_LABELS = {
-    medium: 'Med',
-    high: 'High',
-    low: 'Low',
-};
+import {
+    createTaskRow,
+    PRIORITIES,
+    PRIORITY_LABELS,
+} from './uiHelpers.js';
 
 /**
  * Top-bar panel indicator and interactive date-based todo popup.
@@ -35,6 +32,7 @@ class DateTodoIndicator extends PanelMenu.Button {
         this._viewMode = 'day'; // 'day' | 'overdue' | 'all'
         this._selectedDateKey = toDateKey();
         this._priorityIdx = 0;
+        this._editingTaskId = null;
         this._refreshIdleId = 0;
 
         this._buildPanelButton();
@@ -117,6 +115,7 @@ class DateTodoIndicator extends PanelMenu.Button {
             });
             btn.connect('clicked', () => {
                 this._viewMode = mode;
+                this._editingTaskId = null;
                 this._refresh();
             });
             this._tabButtons[mode] = btn;
@@ -205,6 +204,15 @@ class DateTodoIndicator extends PanelMenu.Button {
         });
         this._titleEntry.clutter_text.connect('activate', () => this._handleAddTask());
         addCard.add_child(this._titleEntry);
+
+        this._noteEntry = new St.Entry({
+            hint_text: 'Optional note / topics…',
+            can_focus: true,
+            x_expand: true,
+            style_class: 'date-todo-entry date-todo-note-entry',
+        });
+        this._noteEntry.clutter_text.connect('activate', () => this._handleAddTask());
+        addCard.add_child(this._noteEntry);
 
         const optionsRow = new St.BoxLayout({
             style_class: 'date-todo-add-options',
@@ -304,6 +312,7 @@ class DateTodoIndicator extends PanelMenu.Button {
     _selectDate(dateKey) {
         this._selectedDateKey = dateKey;
         this._viewMode = 'day';
+        this._editingTaskId = null;
         this._dateEntry.set_text(dateKey);
         this._refresh();
     }
@@ -324,14 +333,16 @@ class DateTodoIndicator extends PanelMenu.Button {
 
     _handleAddTask() {
         const title = this._titleEntry.get_text().trim();
+        const note = this._noteEntry.get_text().trim();
         const date = this._dateEntry.get_text().trim() || this._selectedDateKey;
         const time = this._timeEntry.get_text().trim();
         const priority = PRIORITIES[this._priorityIdx];
 
         try {
-            const created = this._store.addTask({title, date, time, priority});
+            const created = this._store.addTask({title, note, date, time, priority});
             this._errorLabel.visible = false;
             this._titleEntry.set_text('');
+            this._noteEntry.set_text('');
             this._timeEntry.set_text('');
             if (this._viewMode === 'day' && created.date !== this._selectedDateKey) {
                 this._selectedDateKey = created.date;
@@ -404,8 +415,25 @@ class DateTodoIndicator extends PanelMenu.Button {
                     todayKey,
                     showDate: showDateInRow,
                     compact: false,
+                    editingTaskId: this._editingTaskId,
                     onToggle: id => this._store.toggleTask(id),
-                    onDelete: id => this._store.deleteTask(id),
+                    onDelete: id => {
+                        if (this._editingTaskId === id)
+                            this._editingTaskId = null;
+                        this._store.deleteTask(id);
+                    },
+                    onEdit: t => {
+                        this._editingTaskId = t.id;
+                        this._refresh();
+                    },
+                    onSaveEdit: (id, patch) => {
+                        this._editingTaskId = null;
+                        this._store.updateTask(id, patch);
+                    },
+                    onCancelEdit: () => {
+                        this._editingTaskId = null;
+                        this._refresh();
+                    },
                 });
                 this._listBox.add_child(row);
             }

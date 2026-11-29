@@ -9,9 +9,10 @@ A lightweight, native GNOME Shell extension for managing date-based to-do lists 
 
 - **Dual Placement:** Use the Top Bar popup, the Calendar Dropdown section, or both (live-synced).
 - **Date-Based Task Management:** Browse tasks day-by-day (`◀`, `Today`, `▶`, `+1d`, `+7d`) or click dates directly in GNOME's calendar.
+- **Task Notes & Topics + Inline Editing:** Attach optional notes/topics to any task (e.g., quiz syllabus or meeting details) and edit tasks inline anytime.
 - **Optional Time & Priority:** Add tasks with `YYYY-MM-DD`, optional 24-hour `HH:MM` reminder time, and `Low` / `Med` / `High` priority.
 - **Interactive Desktop Reminders:**
-  - Timed reminders trigger GNOME notifications with **Mark Done** and **Snooze** action buttons.
+  - Timed reminders trigger GNOME notifications (including your task notes) with **Mark Done** and **Snooze** action buttons.
   - Configurable **Daily Summary** notification listing today's due and overdue tasks.
 - **Persistent Local Storage:** Saved automatically to `~/.local/share/date-todo/tasks.json`.
 - **Preferences UI:** Configure panel placement, calendar position, notifications, daily summary time, and snooze duration via `gnome-extensions prefs date-todo@shakib.github.io`.

@@ -87,11 +87,12 @@ export class ReminderManager {
         const source = this._getSource();
         const snoozeMins = Math.max(1, this._settings.get_int('snooze-minutes'));
         const isHigh = task.priority === 'high';
+        const body = task.note ? `${subtitle}\n${task.note}` : subtitle;
 
         const notification = new MessageTray.Notification({
             source,
             title: `Reminder: ${task.title}`,
-            body: subtitle,
+            body,
             iconName: 'alarm-symbolic',
             urgency: isHigh ? MessageTray.Urgency.HIGH : MessageTray.Urgency.NORMAL,
         });

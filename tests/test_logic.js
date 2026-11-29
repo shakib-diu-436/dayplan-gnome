@@ -64,12 +64,14 @@ function runTaskStoreTests() {
 
         const t1 = store.addTask({
             title: 'Submit project report',
+            note: 'Include architecture diagram and test summary',
             date: '2026-11-29',
             time: '9:30',
             priority: 'high',
         });
         assertEqual(t1.time, '09:30', 'Task time normalized');
         assertEqual(t1.priority, 'high', 'Task priority saved');
+        assertEqual(t1.note, 'Include architecture diagram and test summary', 'Task note saved');
         assertEqual(events, 1, 'Subscribe notified on add');
 
         const t2 = store.addTask({
@@ -106,9 +108,28 @@ function runTaskStoreTests() {
         // Persistence check
         const reloaded = new TaskStore(storagePath);
         assertEqual(reloaded.getAllTasks().length, 3, 'Tasks persist across reload');
+        const reloadedT1 = reloaded.getAllTasks().find(t => t.id === t1.id);
+        assertEqual(reloadedT1.note, 'Include architecture diagram and test summary', 'Task note persists');
+
+        // Update task + note check
+        store.markNotified(t1.id, '2026-11-29 09:30', true);
+        const updated = store.updateTask(t1.id, {
+            title: 'AI Quiz',
+            note: 'Topics: BFS, DFS, A* search',
+            date: '2026-11-30',
+            time: '10:15',
+            priority: 'medium',
+        });
+        assertEqual(updated.title, 'AI Quiz', 'Updated title');
+        assertEqual(updated.note, 'Topics: BFS, DFS, A* search', 'Updated note');
+        assertEqual(updated.date, '2026-11-30', 'Updated date');
+        assertEqual(updated.time, '10:15', 'Updated time');
+        assertEqual(updated.priority, 'medium', 'Updated priority');
+        assertEqual(updated.notifiedAt, null, 'Schedule change resets notifiedAt');
 
         store.toggleTask(t2.id);
-        assertEqual(store.getTasksForDate('2026-11-29', false).length, 1, 'Pending filter excludes done');
+        assertEqual(store.getTasksForDate('2026-11-29', false).length, 0, 'Pending filter excludes done');
+        assertEqual(store.getTasksForDate('2026-11-30', false).length, 1, 'Moved task appears on new date');
 
         store.snoozeTask(t1.id, 15, 1000000);
         const snoozed = store.getAllTasks().find(t => t.id === t1.id);
